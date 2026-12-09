@@ -1,0 +1,18 @@
+{
+  "name": "gitfit",
+  "version": "1.0.0",
+  "description": "Audit a GitHub profile the way a hiring manager reads it. Zero dependencies, one file, Node 18+.",
+  "type": "commonjs",
+  "bin": { "gitfit": "./gitfit.js" },
+  "files": ["gitfit.js"],
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node gitfit.js" },
+  "keywords": [
+    "github", "profile", "audit", "portfolio", "hiring",
+    "recruiting", "cli", "developer-experience", "zero-dependencies"
+  ],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/engincanklmci/gitfit.git" },
+  "homepage": "https://github.com/engincanklmci/gitfit#readme",
+  "bugs": "https://github.com/engincanklmci/gitfit/issues"
+}
