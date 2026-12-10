@@ -15,7 +15,7 @@
 'use strict';
 
 const API = 'https://api.github.com';
-const VERSION = '1.0.2';
+const VERSION = '1.1.0';
 const UA = `gitfit/${VERSION} (https://github.com/engincanklmci/gitfit)`;
 
 /* ---------------------------------------------------------------- args ---- */
