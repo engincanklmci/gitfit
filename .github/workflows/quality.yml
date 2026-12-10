@@ -26,6 +26,16 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
 
+      - name: one version, agreed by four places
+        run: |
+          code=$(grep -m1 '^const VERSION' gitfit.js | cut -d"'" -f2)
+          pkg=$(grep -m1 '"version"' package.json | cut -d'"' -f4)
+          cli=$(node gitfit.js --version | cut -d' ' -f2)
+          doc=$(grep -m1 '^## v' CHANGELOG.md | cut -c5- | cut -d' ' -f1)
+          echo "code=$code package=$pkg cli=$cli changelog=$doc"
+          [ "$code" = "$pkg" ] || { echo "package.json drifted from the script"; exit 1; }
+          [ "$code" = "$cli" ] || { echo "--version disagrees with VERSION"; exit 1; }
+          [ "$code" = "$doc" ] || { echo "CHANGELOG has no entry for $code"; exit 1; }
       - name: it must stay one dependency-free file
         run: |
           node --check gitfit.js
