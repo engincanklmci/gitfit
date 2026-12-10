@@ -1,0 +1,86 @@
+name: quality
+
+# gitfit tells other people their profile is missing things, so the same bar
+# applies here. Offline checks always run; the live profile audit is advisory,
+# because a rate limit is not a code defect.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cli:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['18', '20', '22']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: it must stay one dependency-free file
+        run: |
+          node --check gitfit.js
+          if grep -qE "require\(['\"](net|tls|dns)['\"]" gitfit.js; then
+            echo "raw socket modules appeared — use fetch only"; exit 1
+          fi
+          reqs=$(grep -oE "require\('[^']+'\)" gitfit.js | sort -u | tr '\n' ' ')
+          echo "requires: ${reqs}"
+          extra=$(echo "$reqs" | grep -oE "'[^']+'" | grep -vE "^'fs'$|^'path'$" || true)
+          if [ -n "$extra" ]; then echo "unexpected dependency: $extra"; exit 1; fi
+
+      - name: help and version exit 0
+        run: |
+          node gitfit.js --help >/dev/null
+          node gitfit.js --version | grep -q '^gitfit '
+
+      - name: the token must never reach stdout or stderr
+        run: |
+          GITHUB_TOKEN='ci-canary-token-value' node gitfit.js definitely-not-a-real-user-xyz >/tmp/o.txt 2>/tmp/e.txt || true
+          if grep -qF 'ci-canary-token-value' /tmp/o.txt /tmp/e.txt; then
+            echo "the token was echoed into output"; exit 1
+          fi
+          echo "token stays out of the transcript"
+
+      - name: exit codes are a contract
+        run: |
+          set +e
+          node gitfit.js --bogus-flag >/dev/null 2>&1; [ $? -eq 2 ] || { echo "unknown flag must exit 2"; exit 1; }
+          node gitfit.js >/dev/null 2>&1; [ $? -eq 2 ] || { echo "missing username must exit 2"; exit 1; }
+          set -e
+          echo "offline argument errors behave"
+
+  audit:
+    # Advisory: reads the public profile with the runner's own token and fails
+    # only if the JSON stops being consumable.
+    runs-on: ubuntu-latest
+    needs: cli
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: score the profile and validate the payload
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node gitfit.js engincanklmci --json > /tmp/audit.json
+          node -e '
+          const j = JSON.parse(require("fs").readFileSync("/tmp/audit.json", "utf8"));
+          const keys = ["user","score","checks","fixes","pinned","repos","showcase","generated"];
+          for (const k of keys) if (!(k in j)) { console.error("missing key: " + k); process.exit(1); }
+          const sum = j.checks.reduce((a, c) => a + c.weight, 0);
+          if (sum !== 100) { console.error("weights sum to " + sum + ", not 100"); process.exit(1); }
+          if (j.score < 0 || j.score > 100) { console.error("score out of band: " + j.score); process.exit(1); }
+          console.log("profile " + j.user + " scored " + j.score + "/100 across " + j.checks.length + " checks (weights sum " + sum + ")");
+          '
+        continue-on-error: true
+
+      - name: score this README with the sibling tool
+        run: npx github:engincanklmci/readmefit . --quiet --min 90
