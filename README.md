@@ -14,6 +14,7 @@ node gitfit.js your-username
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-b8912d?style=for-the-badge">
   <img alt="single file" src="https://img.shields.io/badge/one%20file-13%20KB-7c6ff0?style=for-the-badge">
   <img alt="MIT" src="https://img.shields.io/badge/license-MIT-2f855a?style=for-the-badge">
+  <img alt="quality workflow passing" src="https://github.com/engincanklmci/gitfit/actions/workflows/quality.yml/badge.svg">
 </p>
 
 ---
