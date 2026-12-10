@@ -189,6 +189,8 @@ yapabilirsiniz. Sabitlenmiş depolar kontrolü yalnızca token ile çalışır.
 ## Related work
 
 - [Cafe Rush](https://github.com/engincanklmci/cafe-rush) — a bilingual arcade game in one HTML file
+- [readmefit](https://github.com/engincanklmci/readmefit) — the sibling tool: scores a README /100 and ranks the fixes
+- [shiplog](https://github.com/engincanklmci/shiplog) — turns a git log into the CHANGELOG this repo ships
 - [engincanklmci.github.io](https://engincanklmci.github.io) — the bilingual portfolio this CLI is written about
 - [Smart Planner](https://github.com/engincanklmci/smart-planner) — a multi-tenant booking and CRM backend
 - [Aura Daily Flow](https://github.com/engincanklmci/aura-daily-flow) — a client-side daily health tracker
