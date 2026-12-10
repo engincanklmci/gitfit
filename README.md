@@ -191,6 +191,25 @@ yapabilirsiniz. Sabitlenmiş depolar kontrolü yalnızca token ile çalışır.
 - [Smart Planner](https://github.com/engincanklmci/smart-planner) — a multi-tenant booking and CRM backend
 - [Aura Daily Flow](https://github.com/engincanklmci/aura-daily-flow) — a client-side daily health tracker
 
+## Contributing
+
+One file, no dependencies — run `node --check gitfit.js` before anything else.
+
+```bash
+git clone https://github.com/engincanklmci/gitfit.git
+cd gitfit
+node gitfit.js --help
+node gitfit.js your-username --json
+```
+
+Three rules keep the score worth reading:
+
+- The weights must still sum to 100 after any change; the bar chart is drawn from them.
+- A check that could not run returns `null` and prints `unknown`. Guessing a pass is worse than admitting a gap.
+- The token goes to `api.github.com` and nowhere else, and is never echoed into output or error text.
+
+The most useful bug report is a `--json` payload with the profile score you disagree with.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
