@@ -15,12 +15,13 @@
 'use strict';
 
 const API = 'https://api.github.com';
-const UA = 'gitfit/1.0 (https://github.com/engincanklmci/gitfit)';
+const VERSION = '1.0.2';
+const UA = `gitfit/${VERSION} (https://github.com/engincanklmci/gitfit)`;
 
 /* ---------------------------------------------------------------- args ---- */
 
 function parseArgs(argv) {
-  const out = { user: null, json: false, quiet: false, top: 6, token: process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '' };
+  const out = { user: null, json: false, quiet: false, help: false, version: false, top: 6, token: process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '' };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--json') out.json = true;
@@ -28,6 +29,7 @@ function parseArgs(argv) {
     else if (a === '--token') out.token = argv[++i] || '';
     else if (a === '--top') out.top = Math.max(1, parseInt(argv[++i], 10) || 6);
     else if (a === '--help' || a === '-h') out.help = true;
+    else if (a === '--version' || a === '-V') out.version = true;
     else if (!a.startsWith('-') && !out.user) out.user = a;
     else fail(`unknown argument: ${a}`);
   }
@@ -260,11 +262,13 @@ usage: node gitfit.js <username> [options]
   --top <n>       how many weak repositories to list (default 6)
   --quiet         only the score and the fixes
   -h, --help      this text
+  -V, --version   print the version
 
 exit codes: 0 = score >= 70, 1 = below 70, 2 = could not run`;
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
+  if (opts.version) { process.stdout.write(`gitfit ${VERSION}\n`); process.exit(0); }
   if (opts.help || !opts.user) { process.stdout.write(HELP + '\n'); process.exit(opts.help ? 0 : 2); }
 
   const { data: profile } = await github(`/users/${opts.user}`, opts);

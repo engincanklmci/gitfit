@@ -88,6 +88,7 @@ GITHUB_TOKEN=ghp_xxx node gitfit.js your-username
 | `--top <n>` | How many weak repositories to list (default `6`) |
 | `--quiet` | Score plus the top three fixes, nothing else |
 | `-h`, `--help` | Usage |
+| `-V`, `--version` | Print the version |
 
 Environment: `GITHUB_TOKEN` or `GH_TOKEN` are both read, so an existing
 `gh auth login` session works without extra flags.
