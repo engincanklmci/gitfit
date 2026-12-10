@@ -17,6 +17,10 @@ node gitfit.js your-username
   <img alt="quality workflow passing" src="https://github.com/engincanklmci/gitfit/actions/workflows/quality.yml/badge.svg">
 </p>
 
+<p align="center">
+  <img src="docs/social.png" alt="gitfit social card: a GitHub profile scored 86 out of 100 across nine weighted checks" width="100%">
+</p>
+
 ---
 
 ## Why this exists
